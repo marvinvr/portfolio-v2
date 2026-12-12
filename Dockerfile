@@ -1,5 +1,5 @@
 # Stage 1 - build the app
-FROM oven/bun:1 AS build
+FROM oven/bun:1@sha256:3aa040e5445efa09d75bb428a64ba50db13e2b3ac9b6b0c7f145615f62b2ee18 AS build
 
 WORKDIR /app
 
@@ -15,7 +15,7 @@ COPY . .
 RUN bun run build
 
 # Stage 2 - run the app
-FROM node:24.22.1-alpine AS run
+FROM node:24.23.0-alpine@sha256:c20202e30389495313c0525dea9595a486ff2b09dda6bdf40bf95706e2498a54 AS run
 
 # Install wget 
 RUN apk add --no-cache wget
