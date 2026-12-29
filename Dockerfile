@@ -4,7 +4,7 @@ FROM oven/bun:1@sha256:01967713f1169462f5d7a800801b3371a1061262bb44b9425a9049cee
 WORKDIR /app
 
 # Copy package-related files first
-COPY package.json bun.lockb bunfig.toml ./
+COPY package.json bun.lock bunfig.toml ./
 
 # Install dependencies
 RUN bun install --frozen-lockfile --network-concurrency=4 --no-progress
